@@ -357,6 +357,16 @@
         <a class="btn" href="mailto:hi@novocollective.org">hi@novocollective.org</a>
         <a class="u" href="https://instagram.com/novo.coll" target="_blank" rel="noopener">@novo.coll</a>
       </div>
+      <form class="letter" data-ml-account="2000996" data-ml-form="205370453018019526" novalidate>
+        <p class="mono">Newsletter</p>
+        <p class="l-note">Occasional letters on new editions, open calls and the artists we work with.</p>
+        <div class="l-field">
+          <label class="vh" for="l-email">Email address</label>
+          <input id="l-email" type="email" name="email" autocomplete="email" required placeholder="Email address">
+          <button type="submit" class="mono">Subscribe →</button>
+        </div>
+        <p class="l-msg mono" role="status" aria-live="polite" data-ok="Thank you. Please check your inbox to confirm." data-err="Something went wrong. Please try again." data-bad="Please enter a valid email."></p>
+      </form>
     </div>
   </section>
 
@@ -409,6 +419,26 @@
       v.controls = true; v.muted = false; v.play(); f.classList.add('playing');
     });
     v.addEventListener('ended', function () { f.classList.remove('playing'); v.controls = false; v.load(); });
+  });
+  // newsletter: posts to MailerLite without leaving the page
+  document.querySelectorAll('.letter').forEach(function (f) {
+    var msg = f.querySelector('.l-msg'), input = f.querySelector('input'), btn = f.querySelector('button');
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!input.checkValidity() || !input.value) { msg.textContent = msg.dataset.bad; return; }
+      var data = new FormData();
+      data.append('fields[email]', input.value.trim());
+      data.append('ml-submit', '1');
+      data.append('anticsrf', 'true');
+      btn.disabled = true;
+      fetch('https://assets.mailerlite.com/jsonp/' + f.dataset.mlAccount + '/forms/' + f.dataset.mlForm + '/subscribe', { method: 'POST', body: data })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (!j.success) throw 0;
+          f.classList.add('done'); msg.textContent = msg.dataset.ok;
+        })
+        .catch(function () { msg.textContent = msg.dataset.err; btn.disabled = false; });
+    });
   });
   // header: transparent over the hero, then a solid bar that matches the section beneath it;
   // hides while scrolling down, returns when scrolling up

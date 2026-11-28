@@ -247,3 +247,20 @@ figcaption{margin-top:10px}
 @media (max-width:800px){.credits .no,.cr,.cr-note{grid-column:1/-1}.cr div{grid-template-columns:1fr;row-gap:4px}}
 footer{padding:22px var(--gutter);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 28px;border-top:1px solid var(--rule)}
 footer nav{display:flex;gap:22px;flex-wrap:wrap}
+
+/* newsletter (inside contact) */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.letter{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gutter);row-gap:10px;align-items:start;border-top:1px solid rgba(255,255,255,.22);padding-top:16px}
+.letter>.mono{grid-column:1/4;padding-top:2px;color:rgba(255,255,255,.7)}
+.letter .l-note{grid-column:4/8;color:rgba(255,255,255,.82);font-size:14px;line-height:1.5;max-width:40ch}
+.l-field{grid-column:8/-1;margin-top:-10px;display:flex;align-items:center;border-bottom:1px solid rgba(255,255,255,.55);transition:border-color .25s}
+.l-field:focus-within{border-color:#fff}
+.l-field input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:inherit;font-size:clamp(16px,1.3vw,18px);padding:10px 0}
+.l-field input::placeholder{color:rgba(255,255,255,.5)}
+.l-field button{background:none;border:0;color:#fff;cursor:pointer;padding:10px 0 10px 16px;white-space:nowrap;transition:opacity .25s}
+.l-field button:hover{opacity:.6}
+.l-field button:disabled{opacity:.4;cursor:default}
+.l-msg{grid-column:8/-1;min-height:1.4em;color:rgba(255,255,255,.75)}
+.letter.done .l-field{display:none}
+@media (max-width:800px){.letter>.mono,.letter .l-note,.l-field,.l-msg{grid-column:1/-1}}
+html:lang(zh) .letter .l-note{font-size:14.5px;letter-spacing:.03em;line-height:1.85}
