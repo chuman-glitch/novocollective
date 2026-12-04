@@ -264,3 +264,9 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}
 .letter.done .l-field{display:none}
 @media (max-width:800px){.letter>.mono:first-child,.letter .l-note,.l-field,.l-msg{grid-column:1/-1}}
 html:lang(zh) .letter .l-note{font-size:14.5px;letter-spacing:.03em;line-height:1.85}
+
+/* film: small links to the other trailers' own pages */
+.f-more{display:flex;flex-wrap:wrap;gap:10px 32px;margin:18px var(--gutter) 0;color:#ececee}
+.f-more>.mute{color:#8b8c91;margin-right:auto}
+.f-more>span>span{color:#8b8c91;margin-left:8px}
+@media (max-width:700px){.f-more{flex-direction:column}.f-more>.mute{margin:0 0 4px}}
